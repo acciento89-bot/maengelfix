@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-30T12:40:53Z",
+  "generatedAt": "2026-11-30T13:37:09Z",
   "sourceRepository": "acciento89-bot/maengelfix",
   "appleAvailable": false,
   "googleAvailable": true,
   "summary": {
     "readableApps": 21,
-    "publiclyAvailable": 19,
+    "publiclyAvailable": 21,
     "pendingReviewWithoutPublicProduction": 0
   },
   "apps": [
@@ -23,7 +23,7 @@
       "publicBuild": "9",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -64,7 +64,7 @@
       "publicBuild": "6",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -105,7 +105,7 @@
       "publicBuild": "9",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -146,7 +146,7 @@
       "publicBuild": "6",
       "updateState": "development",
       "updateRawState": "alpha:RELEASE_LIFECYCLE_STATE_DRAFT",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "Production published · build 6 · pending/current update: alpha · Draft",
       "review": {
         "submissionID": null,
@@ -193,7 +193,7 @@
       "publicBuild": "12",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -234,7 +234,7 @@
       "publicBuild": "9",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -275,7 +275,7 @@
       "publicBuild": "8",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -316,7 +316,7 @@
       "publicBuild": "12",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -335,6 +335,12 @@
           "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
           "releaseName": "1.2.0 (12)",
           "build": 12
+        },
+        {
+          "track": "internal",
+          "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+          "releaseName": "10 (1.0.4)",
+          "build": 10
         }
       ]
     },
@@ -351,7 +357,7 @@
       "publicBuild": "8",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -384,28 +390,40 @@
       "appName": "NavoTap",
       "externalID": "com.kamilunavo.onemoretap",
       "bundleOrPackageID": "com.kamilunavo.onemoretap",
-      "version": "NavoTap",
-      "build": "5",
-      "rawState": "alpha:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "state": "internalTest",
-      "publiclyAvailable": false,
-      "publicBuild": null,
-      "updateState": "internalTest",
-      "updateRawState": "alpha:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
-      "detail": "alpha · Published",
+      "version": "1.2.0 (9)",
+      "build": "9",
+      "rawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
+      "state": "live",
+      "publiclyAvailable": true,
+      "publicBuild": "9",
+      "updateState": "live",
+      "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
+      "updatedAt": "2026-11-30T13:37:09Z",
+      "detail": "production · Published",
       "review": {
         "submissionID": null,
         "submissionState": null,
         "itemStates": [],
         "submittedAt": null,
-        "track": "alpha",
+        "track": "production",
         "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
         "reason": null,
         "reasonAvailability": "consoleOnly",
         "consoleURL": "https://play.google.com/console"
       },
       "tracks": [
+        {
+          "track": "production",
+          "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+          "releaseName": "1.2.0 (9)",
+          "build": 9
+        },
+        {
+          "track": "internal",
+          "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+          "releaseName": "7 (1.0.5)",
+          "build": 7
+        },
         {
           "track": "alpha",
           "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
@@ -427,7 +445,7 @@
       "publicBuild": "5",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -446,6 +464,12 @@
           "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
           "releaseName": "1.2.0 (5)",
           "build": 5
+        },
+        {
+          "track": "internal",
+          "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+          "releaseName": "3 (1.0.1)",
+          "build": 3
         }
       ]
     },
@@ -462,7 +486,7 @@
       "publicBuild": "5",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -503,7 +527,7 @@
       "publicBuild": "5",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -522,6 +546,12 @@
           "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
           "releaseName": "1.2.0 (5)",
           "build": 5
+        },
+        {
+          "track": "internal",
+          "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+          "releaseName": "3 (1.0.1)",
+          "build": 3
         }
       ]
     },
@@ -538,7 +568,7 @@
       "publicBuild": "5",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -579,7 +609,7 @@
       "publicBuild": "5",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -612,28 +642,34 @@
       "appName": "VolumeCalc",
       "externalID": "de.kamilunavo.volumecalc",
       "bundleOrPackageID": "de.kamilunavo.volumecalc",
-      "version": "4 (1.0.1)",
-      "build": "4",
-      "rawState": "internal:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "state": "internalTest",
-      "publiclyAvailable": false,
-      "publicBuild": null,
-      "updateState": "internalTest",
-      "updateRawState": "internal:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
-      "detail": "internal · Published",
+      "version": "1.2.0 (6)",
+      "build": "6",
+      "rawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
+      "state": "live",
+      "publiclyAvailable": true,
+      "publicBuild": "6",
+      "updateState": "live",
+      "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
+      "updatedAt": "2026-11-30T13:37:09Z",
+      "detail": "production · Published",
       "review": {
         "submissionID": null,
         "submissionState": null,
         "itemStates": [],
         "submittedAt": null,
-        "track": "internal",
+        "track": "production",
         "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
         "reason": null,
         "reasonAvailability": "consoleOnly",
         "consoleURL": "https://play.google.com/console"
       },
       "tracks": [
+        {
+          "track": "production",
+          "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+          "releaseName": "1.2.0 (6)",
+          "build": 6
+        },
         {
           "track": "internal",
           "lifecycleState": "RELEASE_LIFECYCLE_STATE_PUBLISHED",
@@ -655,7 +691,7 @@
       "publicBuild": "7",
       "updateState": "development",
       "updateRawState": "alpha:RELEASE_LIFECYCLE_STATE_DRAFT",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "Production published · build 7 · pending/current update: alpha · Draft",
       "review": {
         "submissionID": null,
@@ -702,7 +738,7 @@
       "publicBuild": "7",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -743,7 +779,7 @@
       "publicBuild": "7",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -784,7 +820,7 @@
       "publicBuild": "6",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
@@ -825,7 +861,7 @@
       "publicBuild": "7",
       "updateState": "live",
       "updateRawState": "production:RELEASE_LIFECYCLE_STATE_PUBLISHED",
-      "updatedAt": "2026-11-30T12:40:53Z",
+      "updatedAt": "2026-11-30T13:37:09Z",
       "detail": "production · Published",
       "review": {
         "submissionID": null,
