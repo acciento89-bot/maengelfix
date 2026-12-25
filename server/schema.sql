@@ -528,3 +528,49 @@ CREATE TABLE IF NOT EXISTS inspection_offline_receipts (
  PRIMARY KEY(actor_id,operation_id)
 );
 CREATE INDEX IF NOT EXISTS inspection_offline_receipts_protocol_idx ON inspection_offline_receipts(protocol_id);
+
+-- Consumer web contract requests: declarations do not themselves grant account access or mutate subscriptions.
+CREATE TABLE IF NOT EXISTS consumer_contract_requests (
+ id uuid PRIMARY KEY, kind text NOT NULL CHECK(kind IN ('withdrawal','cancellation')), name text NOT NULL, email text NOT NULL,
+ contract text NOT NULL, channel text NOT NULL CHECK(channel IN ('web','apple','google','unknown')), cancellation_type text, reason text, end_date text,
+ request_fingerprint text NOT NULL, email_hash text NOT NULL, contract_version text NOT NULL,
+ submitted_at timestamptz NOT NULL DEFAULT now(), processed_at timestamptz, processed_by text
+);
+CREATE INDEX IF NOT EXISTS consumer_contract_request_fingerprint_idx ON consumer_contract_requests(request_fingerprint,submitted_at DESC);
+CREATE INDEX IF NOT EXISTS consumer_contract_request_email_idx ON consumer_contract_requests(email_hash,submitted_at DESC);
+CREATE TABLE IF NOT EXISTS consumer_checkout_intents (
+ id uuid PRIMARY KEY, user_id text NOT NULL, organization_id text, snapshot jsonb NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now(), completed_at timestamptz, stripe_session_id text UNIQUE
+);
+CREATE TABLE IF NOT EXISTS consumer_contract_mail (
+ id bigserial PRIMARY KEY, request_id uuid REFERENCES consumer_contract_requests(id), checkout_id uuid REFERENCES consumer_checkout_intents(id),
+ purpose text NOT NULL CHECK(purpose IN ('consumer','operator','contract')), recipient text NOT NULL, subject text NOT NULL, body text NOT NULL,
+ attempts integer NOT NULL DEFAULT 0, next_attempt_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz, last_failure text,
+ UNIQUE(request_id,purpose), UNIQUE(checkout_id,purpose), CHECK ((request_id IS NULL) <> (checkout_id IS NULL))
+);
+CREATE INDEX IF NOT EXISTS consumer_contract_mail_due_idx ON consumer_contract_mail(next_attempt_at) WHERE sent_at IS NULL;
+
+-- Additive consumer review upgrades. No existing declarations, payment or subscription are modified.
+CREATE TABLE IF NOT EXISTS consumer_contract_security (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), hmac_key text NOT NULL CHECK(length(hmac_key)=64)
+);
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS payload_hash text;
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS effective_end_date date;
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS effective_end_confirmed_at timestamptz;
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS effective_end_confirmed_by text;
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS verification_source text;
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS evidence_reference text;
+ALTER TABLE consumer_contract_mail ADD COLUMN IF NOT EXISTS lease_token uuid;
+ALTER TABLE consumer_contract_mail ADD COLUMN IF NOT EXISTS lease_until timestamptz;
+DO $$ BEGIN
+ IF EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='consumer_contract_mail'::regclass AND conname='consumer_contract_mail_purpose_check' AND pg_get_constraintdef(oid) NOT LIKE '%operator_overdue%') THEN
+  ALTER TABLE consumer_contract_mail DROP CONSTRAINT consumer_contract_mail_purpose_check;
+  ALTER TABLE consumer_contract_mail ADD CONSTRAINT consumer_contract_mail_purpose_check CHECK(purpose IN ('consumer','operator','contract','cancellation_final','operator_overdue'));
+ END IF;
+END $$;
+CREATE INDEX IF NOT EXISTS consumer_contract_requests_submitted_idx ON consumer_contract_requests(submitted_at DESC);
+
+ALTER TABLE consumer_contract_requests ADD COLUMN IF NOT EXISTS locale text NOT NULL DEFAULT 'de';
+-- Minimize any pending legacy internal notices without altering previously sent mail or customer records.
+UPDATE consumer_contract_mail m SET body='Neue Vertragserklärung – unverzüglich prüfen' || E'\nReferenz: '||r.id||E'\nEingang (UTC): '||to_char(r.submitted_at AT TIME ZONE 'UTC','YYYY-MM-DD HH24:MI:SS')||E'\nEinzelheiten ausschließlich im geschützten Adminbereich.'
+ FROM consumer_contract_requests r WHERE m.request_id=r.id AND m.purpose='operator' AND m.sent_at IS NULL AND m.body LIKE '%Name:%';
