@@ -528,3 +528,24 @@ CREATE TABLE IF NOT EXISTS inspection_offline_receipts (
  PRIMARY KEY(actor_id,operation_id)
 );
 CREATE INDEX IF NOT EXISTS inspection_offline_receipts_protocol_idx ON inspection_offline_receipts(protocol_id);
+
+-- Consumer web contract requests: declarations do not themselves grant account access or mutate subscriptions.
+CREATE TABLE IF NOT EXISTS consumer_contract_requests (
+ id uuid PRIMARY KEY, kind text NOT NULL CHECK(kind IN ('withdrawal','cancellation')), name text NOT NULL, email text NOT NULL,
+ contract text NOT NULL, channel text NOT NULL CHECK(channel IN ('web','apple','google','unknown')), cancellation_type text, reason text, end_date text,
+ request_fingerprint text NOT NULL, email_hash text NOT NULL, contract_version text NOT NULL,
+ submitted_at timestamptz NOT NULL DEFAULT now(), processed_at timestamptz, processed_by text
+);
+CREATE INDEX IF NOT EXISTS consumer_contract_request_fingerprint_idx ON consumer_contract_requests(request_fingerprint,submitted_at DESC);
+CREATE INDEX IF NOT EXISTS consumer_contract_request_email_idx ON consumer_contract_requests(email_hash,submitted_at DESC);
+CREATE TABLE IF NOT EXISTS consumer_checkout_intents (
+ id uuid PRIMARY KEY, user_id text NOT NULL, organization_id text, snapshot jsonb NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now(), completed_at timestamptz, stripe_session_id text UNIQUE
+);
+CREATE TABLE IF NOT EXISTS consumer_contract_mail (
+ id bigserial PRIMARY KEY, request_id uuid REFERENCES consumer_contract_requests(id), checkout_id uuid REFERENCES consumer_checkout_intents(id),
+ purpose text NOT NULL CHECK(purpose IN ('consumer','operator','contract')), recipient text NOT NULL, subject text NOT NULL, body text NOT NULL,
+ attempts integer NOT NULL DEFAULT 0, next_attempt_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz, last_failure text,
+ UNIQUE(request_id,purpose), UNIQUE(checkout_id,purpose), CHECK ((request_id IS NULL) <> (checkout_id IS NULL))
+);
+CREATE INDEX IF NOT EXISTS consumer_contract_mail_due_idx ON consumer_contract_mail(next_attempt_at) WHERE sent_at IS NULL;
