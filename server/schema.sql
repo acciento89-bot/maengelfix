@@ -528,3 +528,25 @@ CREATE TABLE IF NOT EXISTS inspection_offline_receipts (
  PRIMARY KEY(actor_id,operation_id)
 );
 CREATE INDEX IF NOT EXISTS inspection_offline_receipts_protocol_idx ON inspection_offline_receipts(protocol_id);
+
+-- Consumer web contract requests: declarations do not themselves grant account access or mutate subscriptions.
+CREATE TABLE IF NOT EXISTS consumer_contract_requests (
+ id uuid PRIMARY KEY, kind text NOT NULL CHECK(kind IN ('withdrawal','cancellation')), name text NOT NULL, email text NOT NULL,
+ contract text NOT NULL, channel text NOT NULL CHECK(channel IN ('web','apple','google','unknown')), cancellation_type text, reason text, end_date text,
+ request_fingerprint text NOT NULL, email_hash text NOT NULL, contract_version text NOT NULL, payload_hash text NOT NULL, locale text NOT NULL DEFAULT 'de',
+ submitted_at timestamptz NOT NULL DEFAULT now(), processed_at timestamptz, processed_by text,
+ effective_end_date date,effective_end_confirmed_at timestamptz,effective_end_confirmed_by text,verification_source text,evidence_reference text
+);
+CREATE INDEX IF NOT EXISTS consumer_contract_request_fingerprint_idx ON consumer_contract_requests(request_fingerprint,submitted_at DESC);
+CREATE INDEX IF NOT EXISTS consumer_contract_request_email_idx ON consumer_contract_requests(email_hash,submitted_at DESC);
+CREATE INDEX IF NOT EXISTS consumer_contract_requests_submitted_idx ON consumer_contract_requests(submitted_at DESC);
+CREATE TABLE IF NOT EXISTS consumer_contract_mail (
+ id bigserial PRIMARY KEY, request_id uuid NOT NULL REFERENCES consumer_contract_requests(id),
+ purpose text NOT NULL CHECK(purpose IN ('consumer','operator','cancellation_final','operator_overdue')), recipient text NOT NULL, subject text NOT NULL, body text NOT NULL,
+ attempts integer NOT NULL DEFAULT 0, next_attempt_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz, last_failure text,
+ lease_token uuid,lease_until timestamptz, UNIQUE(request_id,purpose)
+);
+CREATE INDEX IF NOT EXISTS consumer_contract_mail_due_idx ON consumer_contract_mail(next_attempt_at) WHERE sent_at IS NULL;
+CREATE TABLE IF NOT EXISTS consumer_contract_security (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), hmac_key text NOT NULL CHECK(length(hmac_key)=64)
+);

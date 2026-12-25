@@ -1,3 +1,4 @@
+import {registerConsumerRoutes,smtpTransportOptions,canonicalMailbox} from './consumer-contracts.js';
 import crypto from 'node:crypto';
 import { registerOfflineInspectionRoutes, OFFLINE_INSPECTION_UPLOAD_LIMITS } from './inspection-outbox-routes.js';
 import { createGooglePlayAuth } from './google-play-auth.js';
@@ -2587,6 +2588,11 @@ app.get('/api/cases/:caseId/pdf', auth, async (req, res, next) => {
     next(error);
   }
 });
+
+// Independent consumer-rights transport; existing password reset/notification mail and billing untouched.
+const rightsMailer=smtpConfigured?nodemailer.createTransport(smtpTransportOptions()):null;
+async function sendRightsMail({to,subject,text}){if(!rightsMailer)return false;const address=canonicalMailbox(to.address);const receipt=await rightsMailer.sendMail({from:process.env.SMTP_FROM||'maengelfix <noreply@kamilunavo.com>',to:{address,name:''},subject,text});return Array.isArray(receipt.accepted)&&receipt.accepted.some(x=>String(x).toLowerCase()===address);}
+registerConsumerRoutes(app,{pool,auth,requireAdmin:requirePlatformAdmin,mailer:rightsMailer,sendMail:sendRightsMail,appOrigin});
 
 const indexHtml = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
 
