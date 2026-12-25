@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import {CONTRACT_VERSION, CONTRACT_TEXT, CONTRACT_TERMS, contractContact, contractPaymentMethods, validateCheckoutAgreement, registerConsumerRoutes, queueCheckoutConfirmation, deliverConsumerMail} from './consumer-contracts.js';
+import {CONTRACT_VERSION, CONTRACT_TEXT, CONTRACT_TERMS, contractContact, contractPaymentMethods, validateCheckoutAgreement, registerConsumerRoutes, queueCheckoutConfirmation, deliverConsumerMail, smtpTransportOptions, canonicalMailbox} from './consumer-contracts.js';
 import { registerOfflineInspectionRoutes, OFFLINE_INSPECTION_UPLOAD_LIMITS } from './inspection-outbox-routes.js';
 import { createGooglePlayAuth } from './google-play-auth.js';
 import { createReceiptCipher, loadReceiptKey, redactGoogleReceipt, runReceiptSync, nextReceiptSyncSeconds } from './google-play-receipts.js';
@@ -87,7 +87,7 @@ const googlePlayProducts = new Map([
 ]);
 
 const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
-const mailer = smtpConfigured ? nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 587), secure: String(process.env.SMTP_SECURE || 'false') === 'true', auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } }) : null;
+const mailer = smtpConfigured ? nodemailer.createTransport(smtpTransportOptions()) : null;
 
 fs.mkdirSync(uploadDir, { recursive: true });
 
@@ -1170,13 +1170,16 @@ app.post('/api/billing/checkout', auth, async (req,res,next)=>{
     const contact=contractContact(),paymentMethods=contractPaymentMethods(),price=stripePriceForPlan(planCode,cycle);
     if(!process.env.STRIPE_SECRET_KEY||!process.env.STRIPE_WEBHOOK_SECRET||!price||!mailer||!contact.ready||!paymentMethods.ready||process.env.CONTRACT_WEB_CHECKOUT_APPROVED!=='true')return res.status(503).json({error:'Neue Web-Abonnements sind noch nicht verfügbar. Bestehende Abos können weiterhin verwaltet werden.'});
     let agreement;try{agreement=validateCheckoutAgreement(req.body);}catch(e){return res.status(400).json({error:e.message});}
+    if(agreement.immediateStart!==true)return res.status(400).json({error:'Ein Web-Kauf ohne ausdrücklich gewünschten sofortigen Beginn wird noch nicht angeboten. Bitte kontaktieren Sie uns für einen späteren Leistungsbeginn; dies löst keine Bestellung aus.'});
     if(agreement.party==='consumer'&&cycle==='yearly')return res.status(400).json({error:'Für Verbraucher steht im Web derzeit der monatliche Tarif zur Verfügung. Bestehende Jahresabonnements werden nicht verändert.'});
     const cents=Math.round(selected[cycle]*100);
     if(agreement.displayedPriceCents!==cents)return res.status(409).json({error:'Der angezeigte Preis hat sich geändert. Bitte prüfen Sie den aktuellen Tarif.'});
     // Verify the Stripe price against the exact local, tax-inclusive summary before creating a session.
     const checked=await fetch(`https://api.stripe.com/v1/prices/${encodeURIComponent(price)}`,{headers:{Authorization:`Bearer ${process.env.STRIPE_SECRET_KEY}`}});const stripePrice=await checked.json();
     if(!checked.ok||!stripePrice.active||stripePrice.unit_amount!==cents||stripePrice.currency!=='eur'||stripePrice.tax_behavior!=='inclusive'||stripePrice.recurring?.interval!==(cycle==='yearly'?'year':'month')||stripePrice.recurring?.interval_count!==1)return res.status(409).json({error:'Der Tarifpreis ist noch nicht eindeutig als Gesamtpreis konfiguriert.'});
-    const customerEmail=req.user.email,customerName=req.user.name,intentId=crypto.randomUUID();
+    let customerEmail;try{customerEmail=canonicalMailbox(req.user.email);}catch{return res.status(400).json({error:'Bitte prüfen Sie die E-Mail-Adresse Ihres Kontos.'});}
+    if(!req.user.email_verified_at)return res.status(400).json({error:'Bitte bestätigen Sie vor einer neuen Web-Bestellung Ihre E-Mail-Adresse.'});
+    const customerName=req.user.name,intentId=crypto.randomUUID();
     const snapshot={...agreement,contact,paymentMethods:paymentMethods.labels,scope,planCode,planName:selected.name,customerEmail,customerName,priceLabel:`${(cents/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'})} inkl. Steuern pro ${cycle==='yearly'?'Jahr':'Monat'}`,interval:cycle==='yearly'?'1 Jahr':'1 Monat',renewal:cycle==='yearly'?'um jeweils ein Jahr (geschäftlicher Vertrag)':'auf unbestimmte Zeit nach erstem Monat',service:scope==='private'?'Mängel dokumentieren, Fotos, PDF-Unterlagen, Fristen, Aufgaben, Kalender, Archiv, Analysen und Übergabeprotokolle.':`Mängelverwaltung, Objekte, Einheiten, Team und Dienstleister (bis ${selected.maxUnits} Einheiten, ${selected.maxMembers} Mitglieder).`,termsText:CONTRACT_TERMS,termsUrl:`${appOrigin}/nutzungsbedingungen`,privacyUrl:`${appOrigin}/datenschutz`,withdrawalUrl:`${appOrigin}/widerruf`,cancellationUrl:`${appOrigin}/kuendigung`,cancellation:CONTRACT_TEXT.cancellation,withdrawal:CONTRACT_TEXT.withdrawal,model:CONTRACT_TEXT.model};
     await pool.query('INSERT INTO consumer_checkout_intents(id,user_id,organization_id,snapshot) VALUES($1,$2,$3,$4)',[intentId,req.user.id,org?.id||null,JSON.stringify(snapshot)]);
     const params={'mode':'subscription','line_items[0][price]':price,'line_items[0][quantity]':'1','success_url':`${appOrigin}/app?view=billing&checkout=success`,'cancel_url':`${appOrigin}/app?view=billing&checkout=cancel`,'metadata[scope]':scope,'metadata[plan_code]':planCode,'metadata[consumer_checkout_intent_id]':intentId};
