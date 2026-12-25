@@ -5,8 +5,8 @@ export const SEO_PAGES = {
     locale: 'de', alternate: '/en/create-defect-report',
     eyebrow: 'MÄNGELANZEIGE ERSTELLEN',
     title: 'Mängelanzeige erstellen – vollständig und nachvollziehbar',
-    description: 'Dokumentiere einen Mangel mit Fotos, Datum, Empfänger und Frist. MängelFix erstellt daraus eine übersichtliche PDF-Mängelanzeige.',
-    lead: 'Halte alle wichtigen Angaben direkt beim Auftreten fest. MängelFix bündelt Beschreibung, Fotobelege, Empfänger und Verlauf in einem geordneten Vorgang.',
+    description: 'Dokumentiere einen Mangel mit Fotos, Datum, Empfänger und Frist. maengelfix erstellt daraus eine übersichtliche PDF-Mängelanzeige.',
+    lead: 'Halte alle wichtigen Angaben direkt beim Auftreten fest. maengelfix bündelt Beschreibung, Fotobelege, Empfänger und Verlauf in einem geordneten Vorgang.',
     intent: 'Für Mietmängel, beschädigte Lieferungen, fehlerhafte Produkte, Werkstattleistungen, Reisen und Dienstleistungen.',
     steps: [
       ['Mangel beschreiben', 'Notiere sachlich, was betroffen ist, wo der Mangel auftritt und wann du ihn festgestellt hast.'],
@@ -16,9 +16,9 @@ export const SEO_PAGES = {
     ],
     benefits: ['Alle Angaben an einem Ort', 'Fotobelege direkt am Vorgang', 'Nachvollziehbare PDF-Dokumentation', 'Status und Verlauf dauerhaft geordnet'],
     faq: [
-      ['Kann ich MängelFix kostenlos nutzen?', 'Ja. Privat Free eignet sich für bis zu fünf aktive Vorgänge und enthält die grundlegende Erfassung, Fotos und eine Basis-PDF.'],
-      ['Ersetzt MängelFix eine Rechtsberatung?', 'Nein. MängelFix hilft bei Organisation und Dokumentation, nimmt aber keine rechtliche Bewertung deines Falls vor.'],
-      ['Muss der Empfänger MängelFix verwenden?', 'Nein. Du kannst einen Empfänger manuell eintragen und die erstellte Dokumentation unabhängig versenden.']
+      ['Kann ich maengelfix kostenlos nutzen?', 'Ja. Privat Free eignet sich für bis zu fünf aktive Vorgänge und enthält die grundlegende Erfassung, Fotos und eine Basis-PDF.'],
+      ['Ersetzt maengelfix eine Rechtsberatung?', 'Nein. maengelfix hilft bei Organisation und Dokumentation, nimmt aber keine rechtliche Bewertung deines Falls vor.'],
+      ['Muss der Empfänger maengelfix verwenden?', 'Nein. Du kannst einen Empfänger manuell eintragen und die erstellte Dokumentation unabhängig versenden.']
     ]
   },
   '/mietmangel-dokumentieren': {
@@ -37,7 +37,7 @@ export const SEO_PAGES = {
     benefits: ['Räume und Objekte eindeutig zuordnen', 'Fotos chronologisch sichern', 'Fristen separat sichtbar machen', 'Kommunikationsverlauf nachvollziehen'],
     faq: [
       ['Welche Mietmängel kann ich dokumentieren?', 'Zum Beispiel Feuchtigkeit, Schimmel, Heizung und Warmwasser, Sanitär, Elektro, Fenster, Türen, Lärm oder Schäden im Außenbereich.'],
-      ['Kann meine Hausverwaltung den Vorgang digital erhalten?', 'Wenn deine Verwaltung MängelFix nutzt und dich verknüpft hat, kannst du den Mangel direkt übermitteln. Alternativ dokumentierst du ihn privat.'],
+      ['Kann meine Hausverwaltung den Vorgang digital erhalten?', 'Wenn deine Verwaltung maengelfix nutzt und dich verknüpft hat, kannst du den Mangel direkt übermitteln. Alternativ dokumentierst du ihn privat.'],
       ['Kann ich Fotos in die PDF übernehmen?', 'Ja. Fotobelege können dem Vorgang zugeordnet und in der Dokumentation berücksichtigt werden.']
     ]
   },
@@ -58,7 +58,7 @@ export const SEO_PAGES = {
     faq: [
       ['Kann ich mehrere Fotos hinzufügen?', 'Ja. Bereits Privat Free ermöglicht Fotobelege; erweiterte Dokumentation steht in Privat Pro zur Verfügung.'],
       ['Kann ich auch ein fehlendes Teil erfassen?', 'Ja. Neben Transportschäden lassen sich auch Fehlteile, falsche oder unvollständige Lieferungen dokumentieren.'],
-      ['Versendet MängelFix die Reklamation automatisch?', 'Du erstellst und prüfst deine Dokumentation selbst und entscheidest anschließend, wie du sie an den Empfänger übermittelst.']
+      ['Versendet maengelfix die Reklamation automatisch?', 'Du erstellst und prüfst deine Dokumentation selbst und entscheidest anschließend, wie du sie an den Empfänger übermittelst.']
     ]
   },
   '/handwerkermangel-dokumentieren': {
@@ -66,7 +66,7 @@ export const SEO_PAGES = {
     eyebrow: 'HANDWERKERLEISTUNG DOKUMENTIEREN',
     title: 'Handwerkermangel dokumentieren und Nachbesserung organisieren',
     description: 'Mangelhafte Handwerkerleistung mit Auftrag, Ausführungsort, Fotos, Rechnungsbezug und gewünschter Nachbesserung dokumentieren.',
-    lead: 'Wenn eine Leistung unvollständig, beschädigend oder anders als beauftragt ausgeführt wurde, hält MängelFix Auftrag, Zustand und weitere Schritte in einem Vorgang zusammen.',
+    lead: 'Wenn eine Leistung unvollständig, beschädigend oder anders als beauftragt ausgeführt wurde, hält maengelfix Auftrag, Zustand und weitere Schritte in einem Vorgang zusammen.',
     intent: 'Für private Auftraggeber, Eigentümer, Verwaltungen und professionelle Objektteams.',
     steps: [
       ['Leistung konkret benennen', 'Beschreibe ohne Wertung, welche vereinbarte oder ausgeführte Arbeit betroffen ist.'],
@@ -76,9 +76,9 @@ export const SEO_PAGES = {
     ],
     benefits: ['Auftragsbezug eindeutig sichern', 'Vorher/Nachher nachvollziehbar halten', 'Nachbesserung strukturiert begleiten', 'Dokumentation als PDF bündeln'],
     faq: [
-      ['Ist MängelFix nur für Gebäudearbeiten gedacht?', 'Nein. Du kannst unterschiedliche Dienstleistungen und Handwerkerleistungen dokumentieren.'],
+      ['Ist maengelfix nur für Gebäudearbeiten gedacht?', 'Nein. Du kannst unterschiedliche Dienstleistungen und Handwerkerleistungen dokumentieren.'],
       ['Können Hausverwaltungen Dienstleister einbinden?', 'Ja. Verwaltungsarbeitsbereiche können Dienstleister, Arbeitsaufträge, Termine und Rückmeldungen organisieren.'],
-      ['Bewertet MängelFix, ob ein Anspruch besteht?', 'Nein. Die Anwendung dokumentiert deine Angaben und ersetzt keine rechtliche oder sachverständige Prüfung.']
+      ['Bewertet maengelfix, ob ein Anspruch besteht?', 'Nein. Die Anwendung dokumentiert deine Angaben und ersetzt keine rechtliche oder sachverständige Prüfung.']
     ]
   },
   '/hausverwaltung-maengelmanagement': {
@@ -86,7 +86,7 @@ export const SEO_PAGES = {
     eyebrow: 'MÄNGELMANAGEMENT FÜR HAUSVERWALTUNGEN',
     title: 'Mängelmanagement für Hausverwaltungen – vom Eingang bis zur Erledigung',
     description: 'Mietmängel, Objekte, Einheiten, Zuständigkeiten, Fristen, Handwerkeraufträge und Übergabeprotokolle zentral verwalten.',
-    lead: 'MängelFix schafft einen gemeinsamen Arbeitsbereich für eingehende Mietermeldungen, interne Zuständigkeiten und externe Dienstleister.',
+    lead: 'maengelfix schafft einen gemeinsamen Arbeitsbereich für eingehende Mietermeldungen, interne Zuständigkeiten und externe Dienstleister.',
     intent: 'Planbar nach verwalteten Einheiten – unabhängig davon, wie viele Mängel gemeldet werden.',
     steps: [
       ['Meldungen strukturiert empfangen', 'Ordne eingehende Vorgänge direkt einem Objekt, einer Einheit und dem zuständigen Teammitglied zu.'],
@@ -97,14 +97,14 @@ export const SEO_PAGES = {
     benefits: ['Objekte und Einheiten zentral organisiert', 'Rollen und Zuständigkeiten im Team', 'Arbeitsaufträge mit Dienstleister-Rückmeldung', 'Audit-Log, Protokolle und Auswertungen'],
     faq: [
       ['Wie wird der Verwaltungstarif berechnet?', 'Die Tarife richten sich nach der Anzahl separat verwalteter Wohn- oder Gewerbeeinheiten, nicht nach der Zahl gemeldeter Mängel.'],
-      ['Brauchen Handwerker ein MängelFix-Konto?', 'Nein. Beauftragte Dienstleister können einen freigegebenen Arbeitsauftrag über einen sicheren Link bearbeiten.'],
-      ['Kann ich MängelFix vorab testen?', 'Ja. Der Verwaltungsbereich kann 14 Tage kostenlos getestet werden.']
+      ['Brauchen Handwerker ein maengelfix-Konto?', 'Nein. Beauftragte Dienstleister können einen freigegebenen Arbeitsauftrag über einen sicheren Link bearbeiten.'],
+      ['Kann ich maengelfix vorab testen?', 'Ja. Der Verwaltungsbereich kann 14 Tage kostenlos getestet werden.']
     ]
   }
 };
 
 const english = {
-  '/en/create-defect-report': ['/maengelanzeige-erstellen', 'CREATE A DEFECT REPORT', 'Create a clear defect report with photos and a complete timeline', 'Document a defect with photos, dates, recipient details and follow-up deadlines. MängelFix turns your information into a clear PDF record.', 'Capture every relevant detail as soon as a problem occurs. MängelFix keeps the description, evidence, recipient and timeline together in one organized case.', 'For rental issues, damaged deliveries, faulty products, workshop work, travel and services.'],
+  '/en/create-defect-report': ['/maengelanzeige-erstellen', 'CREATE A DEFECT REPORT', 'Create a clear defect report with photos and a complete timeline', 'Document a defect with photos, dates, recipient details and follow-up deadlines. maengelfix turns your information into a clear PDF record.', 'Capture every relevant detail as soon as a problem occurs. maengelfix keeps the description, evidence, recipient and timeline together in one organized case.', 'For rental issues, damaged deliveries, faulty products, workshop work, travel and services.'],
   '/en/rental-defect-documentation': ['/mietmangel-dokumentieren', 'RENTAL DEFECT DOCUMENTATION', 'Document rental defects with photos, dates and a reliable timeline', 'Document rental defects, assign rooms, store landlord details, track follow-ups and create a clear PDF record.', 'From heating failures and damp to broken windows: keep facts, photos and responses together instead of reconstructing them later.', 'For tenants, owners and property managers.'],
   '/en/damaged-delivery': ['/lieferung-beschaedigt', 'DAMAGED DELIVERY', 'Damaged delivery? Record the condition before details get lost', 'Document damaged packaging, products, order details, photos and your preferred resolution in one organized case.', 'Photograph the packaging and contents, add the order or tracking reference and record the outcome you expect.', 'For transport damage, missing parts, incorrect items and incomplete deliveries.'],
   '/en/contractor-defect-documentation': ['/handwerkermangel-dokumentieren', 'CONTRACTOR WORK', 'Document defective contractor work and organize the follow-up', 'Record defective contractor work with job details, location, photos, invoice reference and the requested remedy.', 'Keep the original job, observed condition, evidence and every follow-up step together in one case.', 'For private clients, owners and property teams.'],
@@ -122,15 +122,15 @@ for (const [path, [alternate, eyebrow, title, description, lead, intent]] of Obj
     ],
     benefits: ['One place for every detail', 'Photos attached to the right case', 'Clear PDF documentation', 'A traceable status and timeline'],
     faq: [
-      ['Can I use MängelFix for free?', 'Yes. Private Free includes the core case workflow for up to five active cases, photo evidence and a basic PDF.'],
-      ['Does MängelFix provide legal advice?', 'No. MängelFix supports documentation and organization but does not assess the legal merits of a case.'],
+      ['Can I use maengelfix for free?', 'Yes. Private Free includes the core case workflow for up to five active cases, photo evidence and a basic PDF.'],
+      ['Does maengelfix provide legal advice?', 'No. maengelfix supports documentation and organization but does not assess the legal merits of a case.'],
       ['Does the recipient need an account?', 'No. Private users can enter recipient details manually and share their documentation independently.']
     ]
   };
 }
 
 export const SEO_META = {
-  '/': { locale: 'de', alternate: '/en', title: 'Mängel dokumentieren & nachhalten | MängelFix', description: 'Mängel strukturiert erfassen, Fotos und Fristen zuordnen, professionelle PDF-Unterlagen erstellen und den gesamten Verlauf nachhalten.' },
-  '/en': { locale: 'en', alternate: '/', title: 'Document defects and keep every case organized | MängelFix', description: 'Capture defects, attach photos, track follow-ups and create professional PDF documentation for private cases and property management.' },
-  ...Object.fromEntries(Object.entries(SEO_PAGES).map(([path, page]) => [path, { locale: page.locale, alternate: page.alternate, title: `${page.title} | MängelFix`, description: page.description }]))
+  '/': { locale: 'de', alternate: '/en', title: 'Mängel dokumentieren & nachhalten | maengelfix', description: 'Mängel strukturiert erfassen, Fotos und Fristen zuordnen, professionelle PDF-Unterlagen erstellen und den gesamten Verlauf nachhalten.' },
+  '/en': { locale: 'en', alternate: '/', title: 'Document defects and keep every case organized | maengelfix', description: 'Capture defects, attach photos, track follow-ups and create professional PDF documentation for private cases and property management.' },
+  ...Object.fromEntries(Object.entries(SEO_PAGES).map(([path, page]) => [path, { locale: page.locale, alternate: page.alternate, title: `${page.title} | maengelfix`, description: page.description }]))
 };
