@@ -1,0 +1,5 @@
+// Test preload only. Actual server bound to loopback; reject outbound sockets to nonloopback.
+const assert=require('node:assert/strict'),net=require('node:net');
+assert.equal(process.env.PORT,'3140');assert.equal(process.env.APP_ORIGIN,'http://127.0.0.1:3140');assert.match(process.env.DATABASE_URL,/^postgres:\/\/[^@]+@127\.0\.0\.1:25432\/maengelfix_outbox_test_rights$/);assert.equal(process.env.SMTP_HOST,undefined);assert.equal(process.env.STRIPE_SECRET_KEY,undefined);
+const listen=net.Server.prototype.listen;net.Server.prototype.listen=function(...args){if(args[0]===3140&&args[1]==='0.0.0.0')args[1]='127.0.0.1';return listen.apply(this,args);};
+const connect=net.Socket.prototype.connect;net.Socket.prototype.connect=function(...args){const f=Array.isArray(args[0])?args[0][0]:args[0];const host=typeof f==='object'&&f!==null?f.host:typeof f==='number'&&typeof args[1]==='string'?args[1]:undefined;if(host&&!['localhost','127.0.0.1','::1','::ffff:127.0.0.1'].includes(host))throw new Error('Fixture rejects non-loopback socket');return connect.apply(this,args);};
