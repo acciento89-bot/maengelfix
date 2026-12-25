@@ -13,7 +13,10 @@ import crypto from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {insertConsumerRequest,deliverConsumerMail,queueCheckoutConfirmation} from './consumer-contracts.js';
 test('isolated real PG persists declaration, separate recipient retry, rate limit, and idempotent checkout confirmation', {skip:!process.env.MAENGELFIX_ISOLATED_POSTGRES},async()=>{
- const url=new URL(process.env.MAENGELFIX_ISOLATED_POSTGRES);assert.equal(url.hostname,'127.0.0.1');assert.equal(url.port,'25432');assert.match(url.pathname,/^\/maengelfix_outbox_test_\w+$/);
+ const url=new URL(process.env.MAENGELFIX_ISOLATED_POSTGRES);
+ const localFixture=url.hostname==='127.0.0.1'&&url.port==='25432'&&/^\/maengelfix_outbox_test_\w+$/.test(url.pathname);
+ const disposableCiFixture=process.env.GITHUB_ACTIONS==='true'&&process.env.CI==='true'&&url.hostname==='localhost'&&url.port==='5432'&&url.pathname==='/postgres'&&url.username==='postgres'&&url.password==='isolated-ci-only';
+ assert.ok(localFixture||disposableCiFixture,'Refuse non-isolated PostgreSQL');
  const schema='contract_fixture_'+crypto.randomBytes(8).toString('hex'),setup=new pg.Pool({connectionString:url.href});await setup.query(`CREATE SCHEMA ${schema}`);const pool=new pg.Pool({connectionString:url.href,options:`-c search_path=${schema}`});
  try{
  const sql=readFileSync(new URL('./schema.sql',import.meta.url),'utf8').split('-- Consumer web contract requests:')[1];await pool.query('-- Consumer web contract requests:'+sql);
