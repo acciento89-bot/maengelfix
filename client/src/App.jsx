@@ -92,13 +92,14 @@ function useSeo(path) {
     setMeta('meta[property="og:title"]', 'content', page.title);
     setMeta('meta[property="og:description"]', 'content', page.description);
     setMeta('meta[property="og:type"]', 'content', 'website');
-    setMeta('meta[property="og:url"]', 'content', `${SITE_URL}${path === '/' ? '' : path}`);
+    const metadataPath = path.replace(/^\/(passwort-zuruecksetzen|email-bestaetigen)\/.*$/, '/$1');
+    setMeta('meta[property="og:url"]', 'content', `${SITE_URL}${metadataPath === '/' ? '' : metadataPath}`);
     setMeta('meta[name="twitter:card"]', 'content', 'summary');
     const indexable = Boolean(meta) || ['/support', '/impressum', '/datenschutz', '/nutzungsbedingungen'].includes(path);
     setMeta('meta[name="robots"]', 'content', indexable ? 'index, follow' : 'noindex, nofollow, noarchive');
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
-    canonical.href = `${SITE_URL}${path === '/' ? '' : path}`;
+    canonical.href = `${SITE_URL}${metadataPath === '/' ? '' : metadataPath}`;
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(element => element.remove());
     if (page.alternate) {
       const dePath = page.locale === 'de' ? path : page.alternate;
@@ -348,12 +349,48 @@ export function Auth({ mode, onSignedIn, navigate, initialAccountType = 'private
   );
 }
 
-function SimpleAccountPage({ mode, token, navigate }) {
-  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [message,setMessage]=useState(''); const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
-  useEffect(()=>{ if(mode==='verify'&&token){ setBusy(true); api(`/api/auth/verify-email/${token}`).then(()=>setMessage('Deine E-Mail-Adresse wurde bestätigt.')).catch(e=>setError(e.message)).finally(()=>setBusy(false)); } },[mode,token]);
-  async function submit(e){e.preventDefault();setBusy(true);setError('');setMessage('');try{if(mode==='forgot'){const d=await api('/api/auth/forgot-password',{method:'POST',body:JSON.stringify({email})});setMessage(d.message);}else if(mode==='reset'){await api(`/api/auth/reset-password/${token}`,{method:'POST',body:JSON.stringify({password})});setMessage('Dein Passwort wurde geändert. Du kannst dich jetzt anmelden.');}}catch(x){setError(x.message)}finally{setBusy(false)}}
-  const title=mode==='forgot'?'Passwort vergessen':mode==='reset'?'Neues Passwort':'E-Mail bestätigen';
-  return <div className="authStandalone"><PublicHeader navigate={navigate}/><main className="authStage accountActionStage"><section className="authPitch"><div className="landingEyebrow"><span/> maengelfix KONTO</div><h1>{title}</h1><p>{mode==='forgot'?'Wir senden dir einen sicheren Link zum Zurücksetzen.':mode==='reset'?'Lege ein neues Passwort mit mindestens 8 Zeichen fest.':'Wir prüfen deinen Bestätigungslink.'}</p></section><section className="authBox"><div className="authBoxHead"><span>KONTO</span><h2>{title}</h2></div>{mode!=='verify'&&<form onSubmit={submit} className="formStack">{mode==='forgot'?<label>E-Mail<input required type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label>:<label>Neues Passwort<input required minLength="8" type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label>}<button className="primaryButton authSubmit" disabled={busy}>{busy?'Einen Moment…':mode==='forgot'?'Link anfordern':'Passwort speichern'}</button></form>}{busy&&mode==='verify'&&<p>Bestätigung wird geprüft…</p>}{error&&<div className="errorBox">{error}</div>}{message&&<div className="successBox">{message}</div>}<div className="authSwitch"><button onClick={()=>navigate('/anmelden')}>Zur Anmeldung</button></div></section></main><PublicFooter navigate={navigate}/></div>;
+function SimpleAccountPage({ mode, token, navigate, onPasswordReset }) {
+  const [email,setEmail]=useState('');
+  const [password,setPassword]=useState('');
+  const [message,setMessage]=useState('');
+  const [error,setError]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [completed,setCompleted]=useState(false);
+  const invalid=mode==='invalid';
+  const endpoint=mode==='forgot'?'/api/auth/forgot-password':mode==='reset'?`/api/auth/reset-password/${token}`:null;
+  useEffect(()=>{
+    if(mode==='verify'&&token){
+      setBusy(true);
+      api(`/api/auth/verify-email/${token}`).then(()=>setMessage('Deine E-Mail-Adresse wurde bestätigt.')).catch(e=>setError(e.message)).finally(()=>setBusy(false));
+    }
+  },[mode,token]);
+  async function submit(e){
+    e.preventDefault();
+    if(!endpoint||busy||completed) return;
+    setBusy(true);setError('');setMessage('');
+    try{
+      const data=await api(endpoint,{method:'POST',body:JSON.stringify(mode==='forgot'?{email}:{password})});
+      if(mode==='forgot') setMessage(data.message);
+      else {
+        setPassword('');setMessage('Dein Passwort wurde geändert. Du kannst dich jetzt anmelden.');
+        setCompleted(true);onPasswordReset?.();
+      }
+    }catch(x){setError(x.message)}finally{setBusy(false)}
+  }
+  const title=mode==='forgot'?'Passwort vergessen':mode==='reset'?'Neues Passwort':invalid?'Ungültiger Link':'E-Mail bestätigen';
+  return <div className="authStandalone"><PublicHeader navigate={navigate}/><main className="authStage accountActionStage"><section className="authPitch"><div className="landingEyebrow"><span/> maengelfix KONTO</div><h1>{title}</h1><p>{mode==='forgot'?'Wir senden dir einen sicheren Link zum Zurücksetzen.':mode==='reset'?'Lege ein neues Passwort mit mindestens 8 Zeichen fest.':invalid?'Dieser Link ist ungültig. Fordere bei Bedarf einen neuen Link an.':'Wir prüfen deinen Bestätigungslink.'}</p></section><section className="authBox"><div className="authBoxHead"><span>KONTO</span><h2>{title}</h2></div>{endpoint&&!completed&&<form action={endpoint} method="post" onSubmit={submit} className="formStack">{mode==='forgot'?<label>E-Mail<input required name="email" autoComplete="email" type="email" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label>:<label>Neues Passwort<input required name="password" autoComplete="new-password" minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label>}<button type="submit" className="primaryButton authSubmit" disabled={busy}>{busy?'Einen Moment…':mode==='forgot'?'Link anfordern':'Passwort speichern'}</button></form>}{busy&&mode==='verify'&&<p role="status">Bestätigung wird geprüft…</p>}{error&&<div role="alert" className="errorBox">{error}</div>}{message&&<div role="status" className="successBox">{message}</div>}{invalid&&<div className="authSwitch"><button onClick={()=>navigate('/passwort-vergessen')}>Neuen Passwort-Link anfordern</button></div>}<div className="authSwitch"><button onClick={()=>navigate('/anmelden')}>Zur Anmeldung</button></div></section></main><PublicFooter navigate={navigate}/></div>;
+}
+
+// The server already generates both of these case-sensitive, base64url token URLs.
+// A route-specific key prevents stale form values/messages when navigating between them.
+export function accountRecoveryPage(path,navigate,onPasswordReset){
+  const normalized=path.replace(/\/$/,'');
+  if(normalized==='/passwort-vergessen') return <SimpleAccountPage key={normalized} mode="forgot" navigate={navigate}/>;
+  const match=normalized.match(/^\/(passwort-zuruecksetzen|email-bestaetigen)(?:\/(.*))?$/);
+  if(!match) return null;
+  const token=match[2];
+  const mode=!/^[A-Za-z0-9_-]{43}$/.test(token||'')?'invalid':match[1]==='passwort-zuruecksetzen'?'reset':'verify';
+  return <SimpleAccountPage key={normalized} mode={mode} token={token} navigate={navigate} onPasswordReset={onPasswordReset}/>;
 }
 
 export function LegalPage({ type, navigate }) {
@@ -941,6 +978,8 @@ export default function App() {
   }
 
   if (state.loading) return <div className="brandSplash"><Logo /><div className="loader" /></div>;
+  const recovery=accountRecoveryPage(path,navigate,()=>{sessionOwner.current=null;setState({loading:false,user:null});});
+  if(recovery) return recovery;
   if (SEO_PAGES[path]) return <SeoLandingPage page={SEO_PAGES[path]} user={state.user} navigate={navigate} />;
   if (path === '/en') return <EnglishLanding user={state.user} navigate={navigate} />;
   if (path === '/support') return <LegalPage type="support" navigate={navigate} />;
